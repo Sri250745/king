@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "threecrowns",
+  "version": "${version}",
+  "name": "Three Crowns",
+  "description": "Unstable SMP story: the split into Overworld, Nether and End, your coronation, the wars, and the surrender.",
+  "authors": ["Shyam"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.threecrowns.ThreeCrowns"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "vexbot": "*"
+  }
+}
