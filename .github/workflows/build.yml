@@ -1,0 +1,27 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.2.0"
+      - name: Find the newest loader and Fabric API for 1.21.11
+        run: |
+          LOADER=$(curl -s https://meta.fabricmc.net/v2/versions/loader | python3 -c "import sys,json;print([x['version'] for x in json.load(sys.stdin) if x.get('stable')][0])")
+          FAPI=$(curl -s 'https://api.modrinth.com/v2/project/fabric-api/version?game_versions=%5B%221.21.11%22%5D&loaders=%5B%22fabric%22%5D' | python3 -c "import sys,json;print(json.load(sys.stdin)[0]['version_number'])")
+          echo "Loader $LOADER  Fabric API $FAPI"
+          echo "LOADER=$LOADER" >> $GITHUB_ENV
+          echo "FAPI=$FAPI" >> $GITHUB_ENV
+      - name: Build
+        run: gradle build -Ploader_version=$LOADER -Pfabric_version=$FAPI --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: three-crowns-mod
+          path: build/libs/three-crowns-*.jar
